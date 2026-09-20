@@ -429,10 +429,10 @@ REVOKE EXECUTE ON FUNCTION audit.pg_deploy_audit_dml(TEXT,TEXT,TEXT,TEXT,TEXT) F
 -- Creamos una tabla de ejemplo
  CREATE TABLE public.clientes (id_cli serial PRIMARY KEY, nombre text, saldo numeric);
 
-
--- La auditoría se guardará en audit.historial_vip en lugar de audit.public_clientes
+--- Aqui la auditorioa se guardara en la tabla audit.public_clientes
 SELECT audit.pg_deploy_audit_dml( p_schema := 'public', p_table := 'clientes',  p_pk_col := 'id_cli', p_events :=  'all');
 
+-- La auditoría se guardará en audit.historial_vip en lugar de audit.public_clientes
 -- SELECT audit.pg_deploy_audit_dml( p_schema := 'public', p_table := 'clientes',  p_pk_col := 'id_cli', p_events :=  'all',  p_audit_table_name:=  'historial_vip');
 
 -- Operamos
